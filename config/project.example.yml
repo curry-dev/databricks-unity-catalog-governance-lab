@@ -1,0 +1,11 @@
+# Example names only. Set the actual account, catalog and workspace identifiers when deploying.
+workspace_host: https://adb-<workspace-id>.<region>.azuredatabricks.net
+catalog: uc_lab
+schema: demo
+storage_account: <your-adls-account>
+container: lab
+external_root: abfss://lab@<your-adls-account>.dfs.core.windows.net/uc-lab
+storage_credential: uc_lab_mi_cred
+external_location: uc_lab_external_location
+external_volume: landing
+workflow_job_name: uc-lab-ingest

@@ -1,0 +1,17 @@
+# Illustrative Databricks Asset Bundle fragment. Configure a proper databricks.yml
+# before attempting bundle validate/deploy. This file is not itself deployable.
+resources:
+  jobs:
+    uc_lab_ingest:
+      name: uc-lab-ingest
+      tasks:
+        - task_key: ingest_sample
+          notebook_task:
+            notebook_path: /Workspace/Shared/uc-lab/notebooks/03_ingest_and_quality
+          existing_cluster_id: <your-unity-catalog-compatible-cluster-id>
+        - task_key: merge_incremental
+          depends_on:
+            - task_key: ingest_sample
+          notebook_task:
+            notebook_path: /Workspace/Shared/uc-lab/notebooks/04_merge_updates
+          existing_cluster_id: <your-unity-catalog-compatible-cluster-id>

@@ -1,0 +1,25 @@
+-- Databricks notebook source
+-- MAGIC %md
+-- MAGIC # 02 — Governed external storage, credentials and volumes
+-- MAGIC I use an Access Connector managed identity rather than pasting secrets into notebooks.
+-- MAGIC **Admin-only template:** Replace all angle-bracket placeholders before running the respective SQL cells.
+-- COMMAND ----------
+-- Executable only for a metastore principal with CREATE STORAGE CREDENTIAL.
+-- Replace the resource ID with the Azure Databricks Access Connector managed identity resource ID.
+-- CREATE STORAGE CREDENTIAL uc_lab_mi_cred
+-- WITH AZURE_MANAGED_IDENTITY (
+--   ACCESS_CONNECTOR_ID = '/subscriptions/<subscription>/resourceGroups/<rg>/providers/Microsoft.Databricks/accessConnectors/<connector>'
+-- );
+-- COMMAND ----------
+-- Requires permission to create an external location, and Azure RBAC already assigned.
+-- CREATE EXTERNAL LOCATION IF NOT EXISTS uc_lab_external_location
+-- URL 'abfss://lab@<account>.dfs.core.windows.net/uc-lab/'
+-- WITH (STORAGE CREDENTIAL uc_lab_mi_cred);
+-- COMMAND ----------
+-- Catalog/schema and external location must exist before creating the external volume.
+-- CREATE EXTERNAL VOLUME IF NOT EXISTS uc_lab.demo.landing
+-- LOCATION 'abfss://lab@<account>.dfs.core.windows.net/uc-lab/landing/';
+-- COMMAND ----------
+-- MAGIC %md
+-- MAGIC In contrast to a managed volume, I own the external volume's cloud-storage lifecycle.
+-- MAGIC I avoid granting raw READ FILES broadly and instead grant READ VOLUME / WRITE VOLUME to the appropriate team.

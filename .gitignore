@@ -1,0 +1,17 @@
+# Python / local notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.databricks/
+*.log
+# generated runtime state
+checkpoints/
+output/
+.dbfs/
+# original archive is kept off GitHub
+/full-project.zip
